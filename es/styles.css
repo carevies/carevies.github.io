@@ -1,0 +1,588 @@
+/* ------------------------------------------------------------------
+   Carlos Villalobos — personal site
+   Palette
+     Background ........ #ffffff
+     Text / lines ...... #393e41
+     Accent / CTA ...... #e94f37
+   Type: Avenir (Book 400, Medium 500, Oblique = italic, Black 900)
+------------------------------------------------------------------- */
+
+:root {
+  --bg: #ffffff;
+  --ink: #393e41;
+  --accent: #e94f37;
+  --line: rgba(57, 62, 65, 0.22);
+
+  --font: "Avenir", "Avenir Next", "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+  --max: 1000px;
+  --header-h: 72px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;              /* Avenir Book */
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+/* ---------- Headings ---------- */
+h1 {                              /* Avenir Black */
+  font-weight: 900;
+  font-style: normal;
+  font-size: clamp(2.75rem, 8vw, 4.5rem);   /* ≈ 72px on desktop */
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+}
+
+h2 {                              /* Avenir Medium Oblique */
+  font-weight: 500;
+  font-style: italic;
+  margin: 0;
+  line-height: 1.2;
+}
+
+h3 {                              /* subsection: Avenir Oblique */
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.35rem;
+  margin: 2.5rem 0 0.75rem;
+  line-height: 1.3;
+}
+
+h4 {                              /* entry inside a subsection: Avenir Black */
+  font-weight: 900;
+  font-size: 1rem;
+  margin: 1.5rem 0 0.4rem;
+  line-height: 1.4;
+}
+
+p { margin: 0 0 1rem; }
+
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--accent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.accent { color: var(--accent); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--header-h);
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ink);
+}
+
+.nav {
+  max-width: var(--max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  text-decoration: none;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+}
+.brand:hover { color: var(--ink); }
+.brand-first { font-weight: 400; }   /* Carlos — Avenir Book */
+.brand-last  { font-weight: 900; }   /* Villalobos — Avenir Black */
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 0.35rem 0;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat;
+  transition: background-size 0.25s ease, color 0.2s ease;
+}
+.nav-links a:hover { color: var(--ink); background-size: 100% 2px; }
+
+/* ---------- Layout ---------- */
+main { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+.hero {
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 0 5rem;
+}
+
+.hero-lead {
+  font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+  line-height: 1.5;
+  max-width: 34em;
+  margin: 0;
+}
+
+/* ---------- Rotating words ---------- */
+.rot {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  white-space: nowrap;
+  clip-path: inset(0 -0.15em);      /* clips only top/bottom: letters slide in/out of a "window" */
+  transition: width 0.75s cubic-bezier(.65,0,.25,1);
+}
+.rot-ghost {
+  display: inline-block;
+  visibility: hidden;
+  white-space: nowrap;
+}
+.rot-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: pre;
+}
+.rot-letter {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, opacity;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 4.5rem 0 1.5rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 1.9rem;
+  margin-bottom: 1.75rem;
+}
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ink);
+}
+
+/* ---------- Lists (bulleted or numbered, one style) ---------- */
+.section ul, .section ol { margin: 0 0 1rem; padding-left: 1.6rem; font-size: 0.9rem; line-height: 1.5; }
+.section li { margin-bottom: 0.6rem; padding-left: 0.3rem; }
+.section li::marker { color: var(--accent); font-weight: 900; }
+.section li p { margin: 0.35rem 0 0; }
+
+/* ---------- Button / CTA ---------- */
+.btn {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  background: var(--accent);
+  color: var(--bg);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  font-weight: 900;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.btn:hover {
+  background: transparent;
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  width: calc(100% - 3rem);
+  max-width: calc(var(--max) - 3rem);
+  margin: 4rem auto 0;
+  padding: 1.5rem 0 3rem;
+  border-top: 1px solid var(--ink);
+  font-size: 0.9rem;
+}
+.footer p { margin: 0; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  .nav { padding: 0 1rem; }
+  .brand { font-size: 1.1rem; }
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.85rem; }
+  main { padding: 0 1rem; }
+  .footer { width: calc(100% - 2rem); }
+  .section { padding-top: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+
+/* ---------- Hero with photo (30% / 70%) ---------- */
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-items: center;
+  column-gap: clamp(2rem, 5vw, 4rem);
+}
+
+.hero-photo { margin: 0; }
+
+.hero-photo .portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 24px;           /* rounded corners; use 50% for a circle */
+}
+
+/* the text column is narrower now, so the H1 is sized to fit one line */
+.hero h1 {
+  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+  white-space: nowrap;
+}
+
+/* ---------- Handle + social icons (same width as the photo) ---------- */
+.handle {
+  margin: 1rem 0 0.75rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.social {
+  display: flex;
+  justify-content: space-between;   /* first icon at the left edge, last at the right edge */
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social a {
+  display: block;
+  opacity: 0.85;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social img {
+  display: block;
+  height: 28px;
+  width: auto;
+  /* filter: brightness(0);  <- uncomment if your icons are white/light and not visible */
+}
+
+.social a:hover,
+.social a:focus-visible {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+/* ---------- Scroll hint ---------- */
+.scroll-hint {
+  position: absolute;
+  right: 0;
+  bottom: 1.5rem;
+  color: var(--ink);
+  opacity: 0.55;
+  line-height: 0;
+  text-decoration: none;
+  animation: hint-bob 2.6s ease-in-out infinite;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.scroll-hint:hover { color: var(--accent); opacity: 1; }
+
+.scroll-hint.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes hint-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+    justify-content: center;
+  }
+  .hero-photo { max-width: 220px; }
+  .hero h1 {
+    white-space: normal;
+    font-size: clamp(2.25rem, 9vw, 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint { animation: none; }
+}
+
+/* ---------- Trajectories: three parallel timelines ---------- */
+
+.tl-scroll { overflow-x: auto; padding: 0.9rem 0 0.5rem; }
+
+.timeline {
+  --unit: 100px;                    /* height of one year */
+  --top: 2028;                     /* newest year (top of the chart) */
+  --grid: rgba(57, 62, 65, 0.12);
+  min-width: 780px;
+}
+
+.tl-head,
+.tl-body {
+  display: grid;
+  grid-template-columns: 3.5rem repeat(3, 1fr);
+  column-gap: 1.5rem;
+}
+
+.tl-head h3 {
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.tl-body {
+  /* faint horizontal line at every year */
+  background: repeating-linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px var(--unit));
+  border-bottom: 1px solid var(--grid);
+}
+
+.tl-col {
+  position: relative;
+  height: calc(17 * var(--unit));  /* 2028 → 2011 */
+}
+
+/* Year labels, centred on their line */
+.tick {
+  position: absolute;
+  right: 0;
+  top: calc((var(--top) - var(--y)) * var(--unit));
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  background: var(--bg);
+  padding: 0.15rem 0 0.15rem 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lanes: a column can hold two parallel tracks */
+.lane-1 { --x: 0%;  --w: 100%; }
+.col-academic   .lane-1 { --x: 0%;  --w: 56%; }
+.col-academic   .lane-2 { --x: 58%; --w: 42%; }
+.col-apostolado .lane-1 { --x: 0%;  --w: 63%; }
+.col-apostolado .lane-2 { --x: 65%; --w: 35%; }
+
+/* Milestones: vertical position comes from --s (start year) and --e (end year) */
+.node,
+.phase {
+  position: absolute;
+  left: var(--x, 0%);
+  width: var(--w, 100%);
+  top: calc((var(--top) - var(--e)) * var(--unit));
+  height: calc((var(--e) - var(--s)) * var(--unit));
+}
+
+.node {
+  padding: 0.2rem 0.25rem 0 1.15rem;
+  line-height: 1.35;
+}
+.node time {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.node span { display: block; font-size: 0.9rem; }
+
+/* the thick bar = the time the milestone lasted */
+.node::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--ink);
+  transition: background 0.2s ease;
+}
+.node:hover::before { background: var(--accent); }
+.node:hover time { color: var(--accent); opacity: 1; }
+
+/* the thin line that joins milestones of one trajectory */
+.spine {
+  position: absolute;
+  left: calc(var(--x, 0%) + 1.5px);
+  width: 1px;
+  top: calc((var(--top) - var(--e)) * var(--unit));
+  height: calc((var(--e) - var(--s)) * var(--unit));
+  background: var(--ink);
+}
+
+/* Missions: single-year points */
+.node.point { display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
+.node.point::before {
+  left: 2px;
+  top: 50%;
+  bottom: auto;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+}
+.node.point:hover::before { background: var(--ink); }
+
+/* Professional (continues the Apostolado column after 2020) */
+.node.pro::before { background: var(--accent); }
+.node.pro time { color: var(--accent); opacity: 1; }
+.node.pro:hover::before { background: var(--ink); }
+
+/* Vertical tags marking each phase of the Apostolado column */
+.phase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.col-apostolado .phase { --x: 65%; --w: 35%; }
+.phase.pro { color: var(--accent); opacity: 1; }
+
+/* ---------- Multi-page additions ---------- */
+
+/* current page in the menu */
+.nav-links a[aria-current="page"] {
+  background-size: 100% 2px;
+}
+
+.page-body { padding-top: 2.5rem; }
+
+/* soft entrance when a page opens */
+main { animation: page-in 0.6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* smooth cross-fade between pages in browsers that support it; the menu stays still */
+@view-transition { navigation: auto; }
+.topbar { view-transition-name: topbar; }
+
+@media (max-width: 640px) {
+  .nav-links { gap: 0.8rem; }
+  .nav-links a { font-size: 0.78rem; }
+  .brand { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main { animation: none; }
+}
+
+/* ---------- Banner (same width as the text column) ---------- */
+.banner {
+  padding-top: 2.5rem;
+  padding-bottom: 0;
+}
+
+.banner img {
+  display: block;
+  width: 100%;
+  height: auto;                 /* keeps the original proportions */
+  margin: 0 auto;             
+  border-radius: 24px;          /* same rounded corners as the portrait */
+}
+
+/* ---------- Figures and photos ---------- */
+figure { margin: 2.5rem 0; }
+figcaption { margin-top: 0.6rem; font-size: 0.8rem; line-height: 1.55; opacity: 0.75; }
+
+/* research charts: small, centred, original proportions */
+.finding { max-width: 520px; margin: 2.5rem auto; text-align: center; }
+.finding-label { margin: 0 0 0.25rem; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.finding-title { margin: 0 0 0.75rem; font-style: italic; font-size: 0.95rem; line-height: 1.45; }
+.finding img { display: block; max-width: 100%; max-height: 320px; width: auto; height: auto; margin: 0 auto; }
+.finding figcaption { text-align: left; }
+
+.fact-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+.fact-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+}
+.fact-photos figcaption { grid-column: 1 / -1; margin-top: -0.4rem; }
+.fact-photos--square img { aspect-ratio: 1 / 1; object-fit: cover; }
+
+
+.fact-video {
+  aspect-ratio: 16 / 9;
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(57, 62, 65, 0.08);
+}
+.fact-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Home: degrees and languages ---------- */
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+@media (max-width: 640px) { .columns { grid-template-columns: 1fr; gap: 0; } }
+.banner-photo img { display: block; width: 100%; height: auto; border-radius: 24px; }
+
+/* ---------- Language switch ---------- */
+.nav-links { align-items: center; }
+.lang-switch { display: flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; font-size: 0.75rem; line-height: 1; }
+.lang-switch span, .nav-links .lang-switch a { padding: 0.4rem 0.6rem; font-size: inherit; }
+.lang-switch span { background: var(--ink); color: var(--bg); font-weight: 900; }
+.nav-links .lang-switch a { background: none; }
+.nav-links .lang-switch a:hover { color: var(--accent); }
