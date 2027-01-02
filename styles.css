@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Carlos Villalobos — personal site
+   Carlos Villalobos (@carevies) — personal site
    Palette
      Background ........ #ffffff
      Text / lines ...... #393e41
@@ -574,6 +574,7 @@ figcaption { margin-top: 0.6rem; font-size: 0.8rem; line-height: 1.55; opacity: 
   border: 0;
 }
 
+
 /* ---------- Home: degrees and languages ---------- */
 .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 @media (max-width: 640px) { .columns { grid-template-columns: 1fr; gap: 0; } }
@@ -586,3 +587,5 @@ figcaption { margin-top: 0.6rem; font-size: 0.8rem; line-height: 1.55; opacity: 
 .lang-switch span { background: var(--ink); color: var(--bg); font-weight: 900; }
 .nav-links .lang-switch a { background: none; }
 .nav-links .lang-switch a:hover { color: var(--accent); }
+
+

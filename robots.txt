@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://carevies.github.io/sitemap.xml
